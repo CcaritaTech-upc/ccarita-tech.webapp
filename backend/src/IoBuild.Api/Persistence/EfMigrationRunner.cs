@@ -125,6 +125,10 @@ public sealed class EfMigrationRunner(IoBuildDbContext dbContext) : IMigrationRu
             {
                 if (shouldClose) await connection.CloseAsync();
             }
+
+            // To-Be experiments (EC-03): EnsureCreated does not add tables to an existing database.
+            await dbContext.Database.ExecuteSqlRawAsync("CREATE TABLE IF NOT EXISTS owner_alerts (Id INT NOT NULL AUTO_INCREMENT, OwnerId INT NOT NULL, Type VARCHAR(40) NOT NULL, Threshold DOUBLE NULL, Enabled TINYINT(1) NOT NULL, LastTriggeredAt DATETIME(6) NULL, PRIMARY KEY (Id), UNIQUE INDEX IX_owner_alerts_OwnerId_Type (OwnerId, Type));", cancellationToken);
+            await dbContext.Database.ExecuteSqlRawAsync("CREATE TABLE IF NOT EXISTS push_tokens (UserId INT NOT NULL, Token VARCHAR(512) NOT NULL, Platform VARCHAR(20) NOT NULL, UpdatedAt DATETIME(6) NOT NULL, PRIMARY KEY (UserId));", cancellationToken);
         }
     }
 }
