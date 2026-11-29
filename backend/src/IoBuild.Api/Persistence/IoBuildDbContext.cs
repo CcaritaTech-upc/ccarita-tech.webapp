@@ -33,6 +33,8 @@ public sealed class IoBuildDbContext(DbContextOptions<IoBuildDbContext> options)
     public DbSet<Unit> Units => Set<Unit>();
     public DbSet<Client> Clients => Set<Client>();
     public DbSet<Plan> Plans => Set<Plan>();
+    public DbSet<OwnerAlert> OwnerAlerts => Set<OwnerAlert>();
+    public DbSet<PushToken> PushTokens => Set<PushToken>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
