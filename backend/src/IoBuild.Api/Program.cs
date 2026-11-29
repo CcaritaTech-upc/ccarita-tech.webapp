@@ -341,7 +341,10 @@ app.MapIamEndpoints();
 app.MapPublishingEndpoints();
 app.MapProfilesEndpoints();
 app.MapSubscriptionsEndpoints();
+app.MapTrialEndpoints();
 app.MapDevicesEndpoints();
+app.MapAlertsEndpoints();
+app.MapScenesEndpoints();
 app.MapAnalyticsEndpoints();
 app.MapCutoverEndpoints();
 
