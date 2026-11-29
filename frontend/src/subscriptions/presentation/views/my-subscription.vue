@@ -201,10 +201,9 @@ const confirmPlanChange = async () => {
 
 const handlePayPlan = async (plan) => {
   try {
-    if (!import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY) {
-      throw new Error(t('subscriptions.errors.stripeNotConfigured'));
-    }
-
+    // The backend returns a redirect URL for both real Stripe Checkout and the
+    // simulated local flow, so the publishable key is only needed for the
+    // Stripe.js fallback below.
     isProcessing.value = true;
     const builderId = getBuilderId();
 
@@ -218,6 +217,9 @@ const handlePayPlan = async (plan) => {
 
     const sessionId = data.sessionId || data.SessionId || data.id || data.Id;
     if (sessionId) {
+      if (!import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY) {
+        throw new Error(t('subscriptions.errors.stripeNotConfigured'));
+      }
       const stripe = await getStripeClient();
       if (!stripe) throw new Error(t('subscriptions.errors.stripeInitializationFailed'));
 
