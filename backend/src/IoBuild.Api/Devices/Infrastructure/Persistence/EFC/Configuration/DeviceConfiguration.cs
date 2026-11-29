@@ -14,5 +14,7 @@ public static class DeviceConfiguration
         modelBuilder.Entity<TelemetryRecovery>(entity => { entity.ToTable("telemetry_recovery"); entity.HasKey(recovery => recovery.Id); entity.HasIndex(recovery => recovery.EventId).IsUnique(); entity.Property(recovery => recovery.EventId).HasMaxLength(128); });
         modelBuilder.Entity<UnitOwnerProjection>(entity => { entity.ToTable("unit_owner_projections"); entity.HasKey(item => item.UnitId); entity.HasIndex(item => new { item.UnitId, item.OwnerUserId }).IsUnique(); });
         modelBuilder.Entity<DeviceRegistryTombstone>(entity => { entity.ToTable("device_registry_tombstones"); entity.HasKey(item => item.DeviceId); });
+        modelBuilder.Entity<OwnerAlert>(entity => { entity.ToTable("owner_alerts"); entity.HasKey(alert => alert.Id); entity.HasIndex(alert => new { alert.OwnerId, alert.Type }).IsUnique(); entity.Property(alert => alert.Type).HasMaxLength(40).IsRequired(); });
+        modelBuilder.Entity<PushToken>(entity => { entity.ToTable("push_tokens"); entity.HasKey(token => token.UserId); entity.Property(token => token.UserId).ValueGeneratedNever(); entity.Property(token => token.Token).HasMaxLength(512).IsRequired(); entity.Property(token => token.Platform).HasMaxLength(20).IsRequired(); });
     }
 }
